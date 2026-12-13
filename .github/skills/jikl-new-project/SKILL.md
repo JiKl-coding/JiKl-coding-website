@@ -126,13 +126,16 @@ Set `DATABASE_URL` (pooled) + `DIRECT_URL` (direct), add the client singleton in
 - Secrets in the env file the project's tooling reads (never committed): Supabase URL + anon key (`NEXT_PUBLIC_SUPABASE_*`), `SUPABASE_SERVICE_ROLE_KEY` (**server-only**), `DATABASE_URL`, `DIRECT_URL`. Where Prisma reads them from: `nextjs-prisma`.
 - Make sure `.gitignore` covers the env files with secrets.
 
-## 8. Verify the build
+## 8. Quality baseline
+Follow `jikl-project-baseline`: ESLint feature boundaries (and domain purity rules if the project has a domain layer), `lint:size` (report only) and `knip` scripts, `db:types` with typed Supabase clients (no hand-written row schemas), Sentry (`@sentry/nextjs`, EU region, no PII/IP, source maps via `SENTRY_AUTH_TOKEN` in Vercel) + `lib/log.ts` + `app/error.tsx` / `app/global-error.tsx`, `docs/README.md` as the index and `docs/ARCHITECTURE.md` as a map, cache headers for your own `public/` media.
+
+## 9. Verify the build
 ```bash
 npm run lint
 npm run build
 ```
 
-## 9. First commit, GitHub, operations
+## 10. First commit, GitHub, operations
 ```bash
 git add .
 git commit -m "feat: initial project setup"
@@ -147,3 +150,4 @@ Right after the first push: Dependabot, the Claude analysis workflow and jikl-ad
 - `nextjs-seo` — page metadata, OG images/icons, sitemap/robots, JSON-LD, cookie consent + Google Analytics.
 - `jikl-dependency-updates` — package versions and safe installs.
 - `jikl-project-ops` — repo operations after the first push.
+- `jikl-project-baseline` — lint boundaries, lint:size, knip, generated DB types, Sentry, docs, cache headers (step 8).

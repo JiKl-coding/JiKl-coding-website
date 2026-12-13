@@ -1,6 +1,6 @@
 ---
 name: jikl-dependency-updates
-description: Which package versions to use and how to install them safely in JiKl projects — adding a new package or scaffolding a project (newest stable version at least ~7 days old, npm install --before, --ignore-scripts, no prereleases, keep the project's majors), plus dependency updates and Dependabot pull requests — reading the Claude review on GitHub (gh pr view --comments), checking a PR out locally, installing safely (npm ci --ignore-scripts, lockfile sources, release age), lint/typecheck/build, Vercel preview, merge order, major bumps (e.g. Next.js), and npm supply-chain risks of install scripts. Use when adding or installing any npm package, running a scaffolder (create-next-app, create vite, …), choosing a package version, when the owner asks to check, review, test, merge or close a Dependabot PR, a "Bump …" / "security group" PR, npm audit or vulnerable packages, or upgrading dependencies.
+description: Which package versions to use and how to install them safely in JiKl projects — adding a new package or scaffolding a project (newest stable version at least ~7 days old, npm install --before, --ignore-scripts, no prereleases, keep the project's majors), plus dependency updates and Dependabot pull requests — reading the Claude review on GitHub (gh pr view --comments), checking a PR out locally, installing safely (npm ci --ignore-scripts, lockfile sources, release age), lint/typecheck/build, Vercel preview, merge order, major bumps (e.g. Next.js), and npm supply-chain risks of install scripts. Use when adding or installing any npm package, running a scaffolder (create-next-app, create vite, …), choosing a package version, when the owner asks to check, review, test, merge or close a Dependabot PR, a "Bump …" / "security group" PR, npm audit or vulnerable packages, or upgrading dependencies — including NuGet (.NET) and PyPI (Python) packages.
 ---
 
 # Dependencies: versions, adding packages, updates and Dependabot PRs
@@ -35,6 +35,14 @@ npm install --ignore-scripts --before=<YYYY-MM-DD, ~7 days ago>
 ```
 
 For `npm create vite@<version>`, answer **No** to "install and start now", then install the same way. Then rebuild only what needs it (`npm rebuild esbuild`, `npx prisma generate` …) and run `npm run build`.
+
+## NuGet and PyPI (same policy)
+
+The version policy above applies to every ecosystem: newest stable ≥ ~7 days old, no prereleases, keep the project's majors, explicit versions.
+
+- **NuGet (.NET):** check the version list and dates on nuget.org (or `dotnet package search <Id> --exact-match`), then `dotnet add package <Id> --version <x.y.z>`. `Microsoft.Extensions.*` follow the project's TFM major. Review with `dotnet list package --outdated` and `--vulnerable`.
+- **PyPI (Python):** check the release history on pypi.org; with uv, `uv add <pkg> --exclude-newer <YYYY-MM-DD, ~7 days ago>` resolves as of that date (like npm `--before`). Commit `uv.lock` (or the pinned requirements file the project uses).
+- Dependabot from jikl-admin currently watches npm only; for .NET and Python dependencies run the `--vulnerable` / `uv` checks when touching dependencies.
 
 ## Dependabot PRs
 

@@ -159,3 +159,7 @@ When both hit the same database, Prisma is usually the primary data layer and Su
 - [ ] Middleware keeps `getUser()` immediately after `createServerClient` and returns `supabaseResponse`.
 - [ ] Authorization uses `getUser()`, not `getSession()`.
 - [ ] Matcher excludes static assets.
+
+## Database row types
+
+Generate them (`supabase gen types typescript --linked > lib/database.types.ts`) and pass `Database` to every client factory (`createServerClient<Database>`, `createBrowserClient<Database>`), instead of hand-written row interfaces and mappers per table. Regenerate after each migration and commit with it. Keep Zod for *inputs* (forms, server actions, route handler bodies).

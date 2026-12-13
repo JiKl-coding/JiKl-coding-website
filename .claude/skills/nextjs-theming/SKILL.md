@@ -101,3 +101,12 @@ body {
 - [ ] Token names are semantic, not literal colors.
 - [ ] Theme switch animates and persists (cookie + class).
 - [ ] Themeable assets use a filter/variable, not a fixed asset.
+
+## Motion and paint cost (keep animations cheap)
+
+- **Animate only `transform` and `opacity`.** `box-shadow`, `filter` (`drop-shadow`, `blur`), `backdrop-filter`, `mask`, `width/height/top/left` repaint or relayout every frame.
+- **Glows and pulses:** put the shadow/filter on a pseudo-element (or a static layer) once and animate only its `opacity` (and `transform` if it should breathe). Never `@keyframes` a `box-shadow`/`drop-shadow` on an `infinite` loop.
+- **Moving/resizing a card or panel:** `transform: translate() scale()`, not `width`/`left` – especially with container queries or big shadows inside.
+- **Reduced motion:** the `@media (prefers-reduced-motion: reduce)` block must also set `animation-iteration-count: 1 !important` (and `transition-duration`), otherwise `infinite` loops keep running. Same for an in-app "reduce motion" class.
+- Timings are tokens (`--motion-*`), so an in-app speed setting can scale them.
+- `will-change` only on elements that are about to animate, never as a blanket rule.
