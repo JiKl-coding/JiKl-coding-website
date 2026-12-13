@@ -74,3 +74,5 @@ Confirm the actual scripts in `package.json` before running.
 
 ## Starting a new project
 Use the `jikl-new-project` skill (or `/jikl-new-project`) — the single bootstrap recipe: create-next-app, base files + SEO, Supabase + Prisma, tokens/themes/i18n, env, first push. Don't keep a second checklist here.
+
+Splitting files: by responsibility, not by line count — see `jikl-project-baseline` §1 (with the rest of the project quality baseline).
