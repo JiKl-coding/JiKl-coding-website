@@ -1,39 +1,49 @@
 # Obchodní podmínky
 
-## 1. Předmět služeb
+## 1. Poskytovatel
 
-Prostřednictvím těchto webových stránek poskytovatel nabízí služby v oblasti vývoje webových aplikací, programování a konzultací. Veškerá prezentovaná nabídka má informativní charakter a nepředstavuje návrh na uzavření smlouvy.
+Jiří Klatovský  
+IČO: 23307421  
+Sídlo: V Hůrkách 2145/1, 158 00 Praha 5 – Stodůlky  
+E-mail: jirka@jikl-coding.com  
+Zapsán v živnostenském rejstříku vedeném ÚMČ Praha 13. Neplátce DPH.
 
-## 2. Uzavření smlouvy
+## 2. Předmět služeb
 
-Smlouva mezi poskytovatelem a klientem vzniká individuální komunikací, zejména e-mailem, po odsouhlasení rozsahu, ceny a termínu služeb oběma stranami.
+Prostřednictvím těchto webových stránek poskytovatel nabízí služby v oblasti vývoje webů, webových a desktopových aplikací, programování a konzultací. Veškerá prezentovaná nabídka má informativní charakter a nepředstavuje návrh na uzavření smlouvy.
 
-## 3. Cena a platební podmínky
+## 3. Uzavření smlouvy
+
+Smlouva mezi poskytovatelem a klientem vzniká individuální komunikací, zejména e-mailem, po odsouhlasení rozsahu, ceny a termínu služeb oběma stranami. Individuální ujednání mají přednost před těmito podmínkami.
+
+## 4. Cena a platební podmínky
 
 Ceny za služby jsou sjednávány individuálně. Poskytovatel vystaví fakturu po vzájemné dohodě. Obvyklá splatnost faktury je 14 dní. Poskytovatel není plátcem DPH.
 
-## 4. Odpovědnost a záruky
+## 5. Odpovědnost a vady
 
-Poskytovatel odpovídá za řádné dodání služeb dle sjednaných podmínek. Neodpovídá však za škody vzniklé nevhodným použitím výstupů nebo zásahy třetích stran.
+Poskytovatel odpovídá za řádné dodání služeb dle sjednaných podmínek. Neodpovídá však za škody vzniklé nevhodným použitím výstupů nebo zásahy třetích stran. Vady může klient oznámit e-mailem na adresu poskytovatele.
 
-## 5. Ochrana osobních údajů
+Tím nejsou dotčena práva, která klientovi dává zákon a která nelze smluvně omezit, zejména práva spotřebitele.
 
-Při využití kontaktního formuláře mohou být zpracovávány osobní údaje, zejména jméno a e-mailová adresa. Tyto údaje slouží výhradně pro účely komunikace a nejsou poskytovány třetím stranám.
+## 6. Nástroje ke stažení
 
-## 6. Závěrečná ustanovení
+Nástroje nabízené na tomto webu ke stažení jsou zdarma. Pokud je k nástroji přiložena licence, řídí se jeho použití touto licencí. Nástroje jsou poskytovány tak, jak jsou, bez záruky, a uživatel je používá na vlastní odpovědnost v rozsahu, v jakém to zákon připouští.
 
-Tyto obchodní podmínky se řídí právním řádem České republiky. Poskytovatel si vyhrazuje právo tyto podmínky kdykoliv změnit. Aktuální znění je vždy k dispozici na těchto webových stránkách.
+## 7. Informace pro spotřebitele
 
-## 7. Platnost
+Spotřebitel může od smlouvy uzavřené na dálku, například e-mailem, odstoupit bez udání důvodu do 14 dnů od jejího uzavření. Stačí to oznámit e-mailem na adresu poskytovatele.
 
-Tyto obchodní podmínky jsou platné a účinné od 9. 6. 2025.
+Pokud spotřebitel výslovně požádá, aby práce začaly před uplynutím této lhůty, a poté odstoupí, uhradí poměrnou část ceny za služby poskytnuté do odstoupení. Právo odstoupit nemá v případech stanovených zákonem, zejména pokud byla služba s jeho předchozím výslovným souhlasem již zcela poskytnuta.
 
-Poskytovatel: Jiří Klatovský  
+Spory ze smlouvy může spotřebitel řešit mimosoudně u České obchodní inspekce, Ústřední inspektorát – oddělení ADR, [coi.gov.cz/informace-o-adr](https://coi.gov.cz/informace-o-adr/).
 
-IČO: 23307421  
+## 8. Ochrana osobních údajů
 
-Sídlo: V Hůrkách 2145/1, 158 00 Praha 5 – Stodůlky  
+Informace o zpracování osobních údajů, včetně jejich příjemců, obsahují [Zásady ochrany osobních údajů](/cs/privacy-policy).
 
-E-mail: jirka@jikl-coding.com  
+## 9. Závěrečná ustanovení
 
-Neplátce DPH  
+Tyto obchodní podmínky se řídí právním řádem České republiky. Poskytovatel může podmínky změnit. Pro již uzavřenou smlouvu platí znění účinné v den jejího uzavření. Aktuální znění je vždy k dispozici na těchto webových stránkách.
+
+Tyto obchodní podmínky jsou platné a účinné od 13. 12. 2026.

@@ -1,7 +1,7 @@
 'use client'
 
 import Script from 'next/script'
-import { useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 // Same key + values as the former @jikl/lib CookieBar, so existing visitors keep their choice.
 const KEY = 'cookie_consent' // "true" | "false"
@@ -27,6 +27,37 @@ const getSnapshot = () => {
 
 const getServerSnapshot = () => undefined // undefined = not known yet (server + hydration)
 
+/** Forgets the choice and shows the consent bar again (footer link). */
+export function resetConsent() {
+  const wasAccepted = getSnapshot() === 'true'
+  memoryConsent = null
+  try {
+    localStorage.removeItem(KEY)
+  } catch {
+    /* private mode */
+  }
+  // GA cannot be unloaded from a running page, so the page starts again without it.
+  if (wasAccepted) window.location.reload()
+  else listeners.forEach((listener) => listener())
+}
+
+/** Deletes _ga cookies; GA sets them for the top-level domain, so every parent domain is tried. */
+const deleteAnalyticsCookies = () => {
+  const names = document.cookie
+    .split('; ')
+    .map((cookie) => cookie.split('=')[0])
+    .filter((name) => /^_ga(_|$)/.test(name))
+  const hostParts = window.location.hostname.split('.')
+
+  for (const name of names) {
+    const expired = `${name}=; path=/; max-age=0`
+    document.cookie = expired
+    hostParts.forEach((_, i) => {
+      document.cookie = `${expired}; domain=${hostParts.slice(i).join('.')}`
+    })
+  }
+}
+
 type Props = {
   gaId: string
   labels: { message: string; accept: string; deny: string }
@@ -35,6 +66,10 @@ type Props = {
 /** Cookie consent bar + Google Analytics. GA is loaded only after the visitor accepts. */
 export function Analytics({ gaId, labels }: Props) {
   const consent = useSyncExternalStore<string | null | undefined>(subscribe, getSnapshot, getServerSnapshot)
+
+  useEffect(() => {
+    if (consent !== undefined && consent !== 'true') deleteAnalyticsCookies()
+  }, [consent])
 
   const choose = (value: 'true' | 'false') => {
     memoryConsent = value

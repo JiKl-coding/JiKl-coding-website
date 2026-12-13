@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { translations } from '@/lib/i18n'
 import SectionHeading, { sectionClass } from '@/components/SectionHeading'
@@ -77,6 +78,12 @@ export default function ContactForm() {
           aria-hidden="true"
           className="hidden"
         />
+        <p className="text-sm opacity-70">
+          {t.contactForm.privacyNote}{' '}
+          <Link href={`/${locale}/privacy-policy`} className="underline">
+            {t.footer.privacy}
+          </Link>
+        </p>
         <button
           type="submit"
           className="relative overflow-hidden self-start px-6 py-2 font-semibold border rounded cursor-pointer bg-[var(--foreground)] text-[var(--background)] border-[var(--background)] transition-all duration-300 ease-in-out

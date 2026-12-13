@@ -1,5 +1,6 @@
 'use client'
 
+import { resetConsent } from "@/components/analytics/Analytics"
 import { translations } from "@/lib/i18n"
 import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa"
 import Link from "next/link"
@@ -75,6 +76,14 @@ const Footer = ({ locale }: { locale: "cs" | "en" }) => {
           >
             {t.footer.privacy}
           </Link>
+
+          <button
+            type="button"
+            onClick={resetConsent}
+            className="hover:underline font-bold cursor-pointer md:text-left"
+          >
+            {t.footer.cookies}
+          </button>
         </div>
 
 

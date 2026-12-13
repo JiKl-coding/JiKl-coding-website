@@ -2,72 +2,84 @@
 
 ## 1. Data Controller
 
-The data controller is Jiří Klatovský, ID: 23307421, registered office: V Hůrkách 2145/1, 158 00 Prague 5 – Stodůlky, email: jirka@jikl-coding.com.
+The data controller is Jiří Klatovský, ID: 23307421, registered office: V Hůrkách 2145/1, 158 00 Prague 5 – Stodůlky, Czech Republic, email: jirka@jikl-coding.com. No data protection officer has been appointed.
 
-## 2. Scope of Data Processed
+## 2. What data I process, why and on what basis
 
-Only personal data provided by the user through the contact form are processed, including:
+**Contact form and email communication**
 
-- name,
+- Data: name, email address and message content.
+- Purpose: replying to your message, arranging cooperation and follow-up communication.
+- Legal basis: steps taken at your request before entering into a contract (Art. 6(1)(b) GDPR); for other messages, the legitimate interest in replying to them (Art. 6(1)(f) GDPR).
 
-- email address,
+**Traffic measurement (Google Analytics)**
 
-- message content.
+- Data: a random identifier stored in cookies, device and browser type, approximate location, pages visited, visit duration and clicks.
+- Purpose: finding out how the website is used and improving it.
+- Legal basis: your consent (Art. 6(1)(a) GDPR). Without consent, Google Analytics is not loaded at all.
 
-## 3. Purpose of Processing
+**Website operation and security**
 
-Personal data are processed solely for the purpose of:
+- Data: IP address and technical request data (time, page address, browser type) recorded by the hosting provider.
+- Purpose: displaying the website, keeping it secure and resolving errors.
+- Legal basis: the legitimate interest in a working and secure website (Art. 6(1)(f) GDPR).
 
-- responding to the submitted message,
+Providing data is voluntary. However, the form cannot be sent without a name, an email address and a message.
 
-- maintaining communication with the user if necessary.
+## 3. Data Retention Period
 
-## 4. Data Retention Period
+- Form messages and email communication: no longer than 1 year after the last communication.
+- If a contract is concluded: for its duration and then for the period required by law (especially accounting and tax law) or needed to protect legal claims.
+- Google Analytics data about individual visitors: no longer than 14 months. Aggregated statistics that contain no data about individuals may be kept longer.
+- Technical hosting logs: for a short time, according to the provider's settings.
 
-Personal data will be retained only for as long as necessary to fulfill the above purpose, but no longer than 1 year after the last communication.
+## 4. Who receives the data
 
-## 5. Third-Party Sharing
+I do not sell personal data. The following service providers process it for me:
 
-Personal data are not sold or disclosed to third parties, except for the following services:
+- **Resend** (USA) – delivery of messages from the contact form.
+- **Google Workspace** (Google Ireland Limited, Ireland) – the mailbox that receives the messages.
+- **Google Analytics** (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) – traffic measurement, only with your consent.
+- **Vercel** (USA) – website hosting.
 
-- Resend – a secure email service used to deliver messages, which may process email-related data.
+Data may also be disclosed to public authorities where required by law.
 
-- Google Analytics – an analytics tool used to measure website traffic. The data collected are anonymized and not used to identify individual users.
+These services may transfer data to the USA. The transfer is protected by the EU–U.S. Data Privacy Framework or by the Standard Contractual Clauses of the European Commission.
 
-## 6. Data Subject Rights
+The tools offered for download are hosted on GitHub. When you click a download button, your browser connects directly to that service, which processes data under its own policy.
 
-The data subject has the right to:
+## 5. Cookies and browser storage
 
-- request access to their personal data,
+**Necessary (no consent needed)** – they remember your choice and are not used for measurement:
 
-- request correction or deletion of their data,
+- `NEXT_LOCALE` and `lang` – the selected language,
+- `THEME` and `theme` – light or dark appearance,
+- `cookie_consent` – your decision about cookies.
 
+The cookies `NEXT_LOCALE` and `THEME` are deleted when you close the browser. The other items stay in the browser storage until you delete them.
+
+**Analytics (only with consent)**:
+
+- `_ga` and `_ga_*` – Google Analytics, distinguishing visitors and visits, valid for up to 2 years.
+
+You can withdraw or change your consent at any time using the **Cookie settings** link in the website footer. This also deletes the analytics cookies. Withdrawal does not affect the lawfulness of processing before it.
+
+## 6. Your Rights
+
+You have the right to:
+
+- access your data and obtain a copy,
+- have your data corrected or erased,
 - restrict processing,
+- **object to processing based on legitimate interest**,
+- data portability,
+- withdraw your consent at any time,
+- lodge a complaint with the Czech Office for Personal Data Protection, Pplk. Sochora 27, 170 00 Prague 7, [uoou.gov.cz](https://uoou.gov.cz), or with the supervisory authority in your country.
 
-- object to the processing.
+You can exercise your rights by email at jirka@jikl-coding.com. I will reply without undue delay, within one month at the latest.
 
-## 7. Contact for Exercising Rights
+There is no automated decision-making or profiling with legal effects.
 
-To exercise your data protection rights or for any questions regarding personal data processing, please contact the controller at: jirka@jikl-coding.com.
+## 7. Effective Date
 
-## 8. Cookies and Analytics
-
-This website uses cookies for:
-
-- basic website functionality,
-
-- traffic analysis using Google Analytics.
-
-Analytics cookies are only activated with the user’s explicit consent via the cookie banner.
-
-Google Analytics may process technical data such as:
-
-- device and browser type,
-
-- approximate geographic location,
-
-- visit duration and click behavior.
-
-The processing is anonymous and not intended to track individuals. The service is operated by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. In some cases, data may be transferred to the U.S. under Standard Contractual Clauses (SCCs) issued by the European Commission.
-
-Last updated: 15 June 2025
+This Privacy Policy is valid and effective as of 13 December 2026.

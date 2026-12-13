@@ -98,6 +98,7 @@ export const translations = {
       sending: "Odesílání…",
       sent: "Zpráva odeslána ✔",
       error: "Chyba při odesílání ✖",
+      privacyNote: "Údaje použiji jen k odpovědi na vaši zprávu.",
     },
     cookieBar: {
       message: "K analýze návštěvnosti využívám službu Google Analytics. Cookies ukládám jen s vaším souhlasem.",
@@ -108,6 +109,7 @@ export const translations = {
       rights: "Všechna práva vyhrazena.",
       terms: "Obchodní podmínky a sídlo",
       privacy: "Ochrana osobních údajů",
+      cookies: "Nastavení cookies",
       country: "Česká republika",
       tradeRegister: "Zapsán v živnostenském rejstříku vedeném ÚMČ Praha 13",
       vat: "Nejsem plátcem DPH",
@@ -212,6 +214,7 @@ export const translations = {
       sending: "Sending…",
       sent: "Message sent ✔",
       error: "Sending failed ✖",
+      privacyNote: "I only use your details to reply to your message.",
     },
     cookieBar: {
       message: "I use Google Analytics to analyze traffic. Cookies are only stored with your consent.",
@@ -222,6 +225,7 @@ export const translations = {
       rights: "All rights reserved.",
       terms: "Terms of Service and registered office",
       privacy: "Privacy Policy",
+      cookies: "Cookie settings",
       country: "Czech Republic",
       tradeRegister: "Registered in the Trade Register maintained by Prague 13 District Office",
       vat: "Not a VAT payer",
