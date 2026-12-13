@@ -1,59 +1,29 @@
-'use client'
-
+import Image from 'next/image'
 import heroPhoto from '@/public/jikl.webp'
-import { translations } from '@/lib/i18n'
-import { useParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import MeSection from "@/components/MeSection"
+import type { translations } from '@/lib/i18n'
 
-const HeroSection = () => {
-  const { locale } = useParams()
-  const t = translations[locale as 'cs' | 'en'] ?? translations.cs
+type HeroTexts = (typeof translations)[keyof typeof translations]['hero']
 
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const timeout = setTimeout(() => setVisible(true), 100)
-    return () => clearTimeout(timeout)
-  }, [])
-
+export default function HeroSection({ t }: { t: HeroTexts }) {
   return (
-    <>
-      {/* Hero */}
-      <section
-        id="hero"
-        className="relative w-full h-[80vh] flex items-center justify-center overflow-hidden text-white"
-      >
-        {/* Background */}
-        <div
-          className="absolute inset-0 -z-10 bg-cover bg-[center_15%] bg-fixed rounded-sm overflow-hidden max-w-6xl mx-auto"
-          style={{
-            backgroundImage: `url(${heroPhoto.src})`,
-          }}
-        >
-          <div className="absolute inset-0 bg-black/15" />
-        </div>
-
-        {/* Foreground Text */}
-        <div
-          className={`text-center px-4 max-w-4xl transform transition-all duration-2000 ease-out ${
-            visible ? 'translate-x-0 opacity-100' : '-translate-x-10 opacity-0'
-          }`}
-        >
-          <h1 className="text-4xl sm:text-6xl font-bold mb-6 drop-shadow-xl">
-            {t.hero.title}
-          </h1>
-          <p className="text-lg sm:text-2xl text-gray-200 drop-shadow-md">
-            {t.hero.description}
-          </p>
-        </div>
-      </section>
-
-      <div className="bg-background">
-        <MeSection />
+    <section
+      id="hero"
+      className="px-6 py-8 lg:py-16 grid lg:grid-cols-[1.15fr_1fr] gap-8 items-center scroll-mt-[100px]"
+    >
+      <div className="relative h-80 sm:h-[26rem] lg:order-2">
+        <Image
+          src={heroPhoto}
+          alt="Jiří Klatovský"
+          fill
+          preload
+          sizes="(min-width: 1024px) 500px, 100vw"
+          className="object-cover object-[center_12%]"
+        />
       </div>
-    </>
+      <div>
+        <h1 className="mb-6 text-3xl sm:text-[2.75rem] font-bold leading-tight">{t.title}</h1>
+        <p className="text-lg opacity-80">{t.description}</p>
+      </div>
+    </section>
   )
 }
-
-export default HeroSection

@@ -9,7 +9,7 @@ const Footer = ({ locale }: { locale: "cs" | "en" }) => {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="py-6 border-t border-[var(--foreground)]/30 mt-[150px] text-sm">
+    <footer className="py-6 border-t border-[var(--line)] text-sm">
       {/* Ikony */}
       <div className="flex flex-col items-center justify-center gap-4 mb-4">
         <div className="flex gap-4 text-3xl text-[var(--foreground)]">
@@ -82,7 +82,7 @@ const Footer = ({ locale }: { locale: "cs" | "en" }) => {
         <div className="flex flex-col gap-1 text-center md:text-right">
           <p><strong>Jiří Klatovský</strong></p>
           <p><strong>IČO:</strong> 23307421</p>
-          <p><strong>{t.footer.address}:</strong> V Hůrkách 2145/1, 158 00, Praha 5 – Stodůlky</p>
+          <p>{t.footer.country}</p>
           <p>
             {t.footer.tradeRegister}
           </p>

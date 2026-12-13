@@ -29,21 +29,21 @@ app/[locale]/privacy-policy    reads public/<locale>/docs/{gdpr|privacy-policy}.
 app/[locale]/terms-of-service  reads public/<locale>/docs/{obchodni-podminky|terms-of-service}.md
 app/api/send-email/route.ts    POST {name,email,message,website(honeypot)} → validate + escapeHtml → Resend (RESEND_FROM → RESEND_TO, replyTo = sender); checks Resend's `{ error }` result
 components/HomePageContent.tsx server; holds the `projects` array (label, image import, href, layout flag, i18n texts) + sr-only SEO text
-components/{Hero,Me,Services,Skills}Section.tsx, ProjectCard.tsx (3D flip card), ContactForm.tsx
+components/{Hero,Me,Services,Skills}Section.tsx, ProjectCard.tsx (server component, 3D tilt on hover), ContactForm.tsx
 components/partials/{Header,Footer,HeaderToggle,ToggleButton}.tsx
 lib/i18n.ts                    single `translations = { cs, en } as const` object (NOT JSON dictionaries)
-lib/seo/metadata.ts            getLocalizedMetadata(locale) — title/desc/keywords/OG/Twitter/canonical/alternates; hardcoded SERVER_URL
+lib/seo/metadata.ts            getLocalizedMetadata(locale) — title/desc/keywords/OG/Twitter/canonical/alternates; uses SITE_URL
 lib/seo/structuredData.ts      getPersonStructuredData(locale) — Person JSON-LD
 lib/constants/index.ts         APP_NAME / APP_DESCRIPTION / SERVER_URL from NEXT_PUBLIC_* env
 proxy.ts                       (Next 16 name for middleware) locale redirect (cookie NEXT_LOCALE → Accept-Language → 'cs')
-public/jikl.webp (hero), public/projects/*.webp, public/og-image.png
+public/jikl.webp (hero), public/projects/*.webp, public/og-image-{cs,en}.jpg
 ```
 
 ## i18n (project-specific, not the `nextjs-i18n` skill pattern)
 - Route segment is **`[locale]`** (not `[lang]`), locales `cs` (default) / `en`, type is just `"cs" | "en"` repeated inline.
 - Client components read the locale via `useParams()` and index `translations[locale] ?? translations.cs` directly.
 - Language switch (`ToggleButton`): sets `NEXT_LOCALE` cookie + localStorage `lang`, `router.push` to swapped prefix.
-- Keys: hero, about, nav, services (+`cta`), projects, contact, contactForm, cookieBar, footer (+`privacy`). Remaining inline ternaries `locale === 'cs' ? … : …`: ProjectCard "Klikni na mě", Header aria-labels, ToggleButton cze/eng — move into `lib/i18n.ts` when touched.
+- Keys: hero, about, nav, services (+`cta`), projects, contact, contactForm, cookieBar, footer (+`privacy`). Remaining inline ternaries `locale === 'cs' ? … : …`: Header aria-labels, ToggleButton cze/eng — move into `lib/i18n.ts` when touched.
 
 ## Theming (project-specific)
 - Tokens in `app/globals.css`: `--background`, `--foreground`, `--link`, `--cookies`; `.dark` overrides (next-themes class). No `prefers-color-scheme` media query (removed — it broke the light theme for dark-OS users). Used as `bg-[var(--background)]` etc.
@@ -52,15 +52,25 @@ public/jikl.webp (hero), public/projects/*.webp, public/og-image.png
 - Theme toggle writes `THEME` cookie + localStorage, but next-themes itself drives the class.
 - No global `cursor: pointer` base rule yet; buttons add `cursor-pointer` manually.
 - Signature button style: bordered button with a sliding `before:` fill (`before:translate-x-[-100%]` / `translate-y` → `hover:before:translate-0`) and text inside `<span className="relative z-10">`. Reuse it for new buttons.
-- Section style: `<h2 className="text-3xl sm:text-4xl font-bold underline text-center uppercase">`, sections have `id` + `scroll-mt-[120px]` (fixed 100px header). Reveal animation = IntersectionObserver + `translate-x-10 opacity-0 → translate-x-0 opacity-100`.
+- Look = variant B "editor" (owner's choice 2026-12-13): one left edge, `max-w-6xl`, thin `--line` borders instead of boxes and shadows, underlined lowercase `## ` headings, `// ` badges. New sections: `SectionHeading` + `sectionClass` from `components/SectionHeading.tsx`. Reveal animation = IntersectionObserver + `translate-x-10 opacity-0 → translate-x-0 opacity-100`.
 - Header auto-hides after 3 s of no scroll/click (unless mobile menu open).
 
 ## Adding a portfolio project (recurring task)
-1. Screenshot → `public/projects/<name>.webp`.
-2. `lib/i18n.ts`: add `projects.<key>.{description, stack}` in **both** cs and en.
-3. `components/HomePageContent.tsx`: import image, add entry to `projects` (alternate `layout: false` for zig-zag; new items usually go to the top).
-4. Optionally add the name to `keywords` in `lib/seo/metadata.ts`.
-Removing a project = reverse: delete the image, the i18n keys in both locales and the array entry.
+Order = strongest project first (owner's wish 2026-12-13).
+1. Screenshot → `public/projects/<name>.webp` (shown 16:9, cropped from the top left).
+2. `lib/i18n.ts`: `projects.items.<key>.{badge, description}` in **both** cs and en.
+3. `components/HomePageContent.tsx`: entry in `projects` with `stack`, `visual` and optionally `link`, `download`, `testimonial`, `extra`.
+- Private projects: no link, no client names or data, neutral illustration (`components/ProjectVisuals.tsx`, tokens `--panel` / `--panel-text`). The accounting card covers Dokli + obchodniKancelar.
+- Testimonials: `lib/testimonials.ts` (empty = nothing is shown). Only real quotes with the author's consent.
+
+## Tool downloads (jikl-hotkeys, git-tools)
+`/api/download/<tool>` redirects (302) to the newest zip in the public repo `JiKl-coding/jikl-tools`; version and size on the card come from the same `lib/downloads.ts` (cached 1 h, so the home page is ISR). The repo is shared by all tools, so never use `releases/latest`: versions are read from tags `<tool>/v*`. GitHub unavailable → redirect to the releases page. A new tool = one line in `TOOLS`.
+
+## OG images
+`public/og-image-{cs,en}.jpg` (1200×630): hero photo right, JetBrains Mono text on `#010a02`. The `proxy.ts` matcher must exclude them; other files directly in `public/` get a locale redirect.
+
+## Public address
+`SITE_URL` in `lib/constants` = `https://www.jikl-coding.com` (bare domain 308 → www); the same value is in `next-sitemap.config.js`.
 
 ## Env vars (`.env`, gitignored; same set on Vercel)
 `NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_APP_DESCRIPTION`, `NEXT_PUBLIC_SERVER_URL`, `RESEND_API_KEY`, `RESEND_FROM`, `RESEND_TO`, `GA_TRACKING_ID`.
@@ -79,7 +89,9 @@ Next 15.3 → 16.4.5, eslint-config-next 16, resend 4 → 6, React 19.3, Tailwin
 Middleware redirect loop for non-cs/en Accept-Language (now validated + exact `/cs` or `/cs/` prefix match); HTML injection / no validation in send-email; dark media query overriding light theme; stale cookbook image + i18n keys; hardcoded Footer/ContactForm/Services/cookie strings → i18n.
 
 ## Remaining notes
-- `globals.css` is imported in both `app/layout.tsx` and `app/[locale]/layout.tsx`; root `metadata` (env-based) and `getLocalizedMetadata` (hardcoded `https://jikl-coding.com`) duplicate each other.
+- `components/ThemeProvider.tsx` wraps next-themes 0.4.6 to silence React's script-tag warning on language switch (theme script gets a non-executable type in the browser).
+- Footer shows only the country; the full registered office must stay in the terms (§ 435 občanský zákoník: name and registered office have to be on the website). The footer link names it.
+- `globals.css` is imported in both `app/layout.tsx` and `app/[locale]/layout.tsx`; root `metadata` (env-based) and `getLocalizedMetadata` (`SITE_URL`) duplicate each other.
 - Legal `.md` files sit in `public/`, so they are also served raw at `/cs/docs/gdpr.md` etc. Legal texts are dated — update dates when editing them (see commit `cadf5b1`). Privacy texts mention GA consent — keep in sync with `Analytics.tsx`.
 - No way to change the cookie choice later yet (could add a footer link that clears `cookie_consent`).
 - `.github/` = Copilot mirror of agent + skills (`jikl-agents.lock.json`), plus `dependabot.yml` + `workflows/claude.yml` (jikl-admin, added on remote). Sync agent: `node scripts/agent-converter/agent-convert.mjs --from claude --to copilot`.

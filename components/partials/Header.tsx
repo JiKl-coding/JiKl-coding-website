@@ -64,13 +64,13 @@ const Header = () => {
         fixed top-0 left-0 z-50 w-full
         px-8 xl:px-32 py-4 h-[100px]
         flex justify-between items-center
-        shadow-md shadow-gray-500/80
+        border-b border-[var(--line)]
         bg-[var(--background)]
         transition-transform duration-500 transform-gpu will-change-transform
         ${isVisible ? 'translate-y-0' : '-translate-y-full'}
       `}
     >
-      <div className="text-3xl sm:text-4xl font-black hover:underline">
+      <div className="text-3xl sm:text-4xl font-black whitespace-nowrap hover:underline">
         <Link
           href={`/${locale}#hero`}
           onClick={() => setIsMenuOpen(false)}
@@ -83,7 +83,7 @@ const Header = () => {
       <div className="hidden lg:flex items-center gap-4">
         <HeaderToggle locale={locale} />
 
-        <nav className="flex gap-4 font-semibold text-2xl">
+        <nav className="flex gap-4 font-semibold text-lg xl:text-2xl">
           {navItems.map(({ id, label }) => (
             <Link
               key={id}
@@ -119,7 +119,7 @@ const Header = () => {
       {isMenuOpen && (
         <nav
           id="mobile-menu"
-          className="absolute top-full left-0 w-full bg-[var(--background)] shadow-md shadow-gray-500/40 flex flex-col items-center py-4 lg:hidden z-40 font-semibold text-xl animate-slide-in"
+          className="absolute top-full left-0 w-full bg-[var(--background)] border-b border-[var(--line)] flex flex-col items-center py-4 lg:hidden z-40 font-semibold text-xl animate-slide-in"
         >
           <div className="flex flex-col items-center gap-4">
             <HeaderToggle locale={locale} />

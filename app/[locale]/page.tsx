@@ -21,5 +21,5 @@ export default async function Page({
   const { locale } = await params;
   const t = translations[locale] ?? translations.cs;
 
-  return <HomePageContent t={t} />;
+  return <HomePageContent t={t} locale={locale} />;
 }

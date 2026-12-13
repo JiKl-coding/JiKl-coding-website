@@ -3,6 +3,7 @@
 import { useParams } from 'next/navigation'
 import { translations } from '@/lib/i18n'
 import { useEffect, useRef, useState } from 'react'
+import SectionHeading, { sectionClass } from '@/components/SectionHeading'
 
 const MeSection = () => {
   const { locale } = useParams()
@@ -31,22 +32,18 @@ const MeSection = () => {
     <section
       id="me"
       ref={sectionRef}
-      className="max-w-7xl mx-auto px-6 py-8 text-center scroll-mt-[120px]"
+      className={sectionClass}
     >
-      <h2
-        className={`uppercase text-3xl sm:text-4xl font-bold mb-6 underline transition-all duration-1000 ease-out will-change-transform ${
+      <SectionHeading>{t.about.title}</SectionHeading>
+      <div
+        className={`max-w-3xl flex flex-col gap-4 sm:text-lg leading-relaxed transition-all duration-1000 ease-out will-change-transform ${
           visible ? 'translate-x-0 opacity-100' : 'translate-x-10 opacity-0'
         }`}
       >
-        {t.about.title}
-      </h2>
-      <p
-        className={`sm:text-xl text-md text-muted-foreground leading-relaxed transition-all duration-1000 ease-out will-change-transform ${
-          visible ? 'translate-x-0 opacity-100' : 'translate-x-10 opacity-0'
-        }`}
-      >
-        {t.about.description}
-      </p>
+        {t.about.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
 
     </section>
   )

@@ -36,6 +36,6 @@ const proxy = (request: NextRequest) => {
 
   export const config = {
     matcher: [
-      '/((?!_next|api|favicon.ico|robots.txt|sitemap.*\\.xml|og-image.png).*)',
+      '/((?!_next|api|favicon.ico|robots.txt|sitemap.*\\.xml|og-image-(?:cs|en)\\.jpg).*)',
     ],
   }
