@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://jikl-coding.com
+Host: https://www.jikl-coding.com
 
 # Sitemaps
-Sitemap: https://jikl-coding.com/sitemap.xml
+Sitemap: https://www.jikl-coding.com/sitemap.xml

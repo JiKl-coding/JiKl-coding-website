@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-const SERVER_URL = "https://jikl-coding.com";
+import { SITE_URL as SERVER_URL } from "@/lib/constants";
+
 const APP_NAME = "JiKl-Coding";
 
 type Locale = "cs" | "en";
@@ -16,17 +17,17 @@ const metadataByLocale: Record<Locale, MetadataLocaleContent> = {
   cs: {
     title: "JiKl-Coding | Tvořím weby i aplikace",
     description:
-      "Jsem Jirka – programátor, sportovec a stoik. Vyvíjím podnikové aplikace v Progress OpenEdge a moderní weby v Next.js, Reactu a Tailwindu.",
+      "Jsem Jirka, full-stack developer z Prahy. Tvořím na míru weby, webové aplikace a programy pro Windows – v Reactu, Next.js, TypeScriptu a .NET.",
     keywords:
-      "Jiří Klatovský, Jirka Klatovský, Klatovský, Trojafotbal, Jindrichvosecky, stoicismus, webový design, programátor, vývoj webu, webové stránky, React, Next.js, Tailwind, TypeScript, Supabase, Progress ABL, moderní aplikace, JiKl-Coding, JiKl Coding, JiKl, software vývoj, vytvořím web, vytvořím aplikaci, backend, frontend, full-stack",
+      "Jiří Klatovský, Jirka Klatovský, Klatovský, Fields of Mars, Calorinator, jikl-hotkeys, Trojafotbal, Jindrichvosecky, webový design, programátor, vývoj webu, webové stránky, React, Next.js, Tailwind, TypeScript, Supabase, .NET, Progress ABL, moderní aplikace, JiKl-Coding, JiKl Coding, JiKl, software vývoj, vytvořím web, vytvořím aplikaci, backend, frontend, full-stack",
     locale: "cs_CZ",
   },
   en: {
     title: "JiKl-Coding | I build websites and apps",
     description:
-      "I'm Jirka – programmer, athlete and stoic. I develop enterprise apps in Progress OpenEdge and modern websites with Next.js, React and Tailwind.",
+      "I'm Jirka, a full-stack developer from Prague. I build custom websites, web apps and Windows programs with React, Next.js, TypeScript and .NET.",
     keywords:
-      "Jiri Klatovsky, Jirka Klatovsky, Klatovsky, Trojafotbal, Jindrichvosecky, stoicism, web design, developer, web development, websites, React, Next.js, Tailwind, TypeScript, Supabase, Progress ABL, modern apps, JiKl-Coding, JiKl Coding, JiKl, software engineering, create web, create application, backend, frontend, full-stack",
+      "Jiri Klatovsky, Jirka Klatovsky, Klatovsky, Fields of Mars, Calorinator, jikl-hotkeys, Trojafotbal, Jindrichvosecky, web design, developer, web development, websites, React, Next.js, Tailwind, TypeScript, Supabase, .NET, Progress ABL, modern apps, JiKl-Coding, JiKl Coding, JiKl, software engineering, create web, create application, backend, frontend, full-stack",
     locale: "en_US",
   },
 };
@@ -34,6 +35,7 @@ const metadataByLocale: Record<Locale, MetadataLocaleContent> = {
 export function getLocalizedMetadata(locale: Locale): Metadata {
   const content = metadataByLocale[locale] ?? metadataByLocale.cs;
   const url = `${SERVER_URL}/${locale}`;
+  const ogImage = `${SERVER_URL}/og-image-${locale}.jpg`;
 
   return {
     title: content.title,
@@ -56,7 +58,7 @@ export function getLocalizedMetadata(locale: Locale): Metadata {
       locale: content.locale,
       images: [
         {
-          url: `${SERVER_URL}/og-image.png`,
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: content.title,
@@ -67,7 +69,7 @@ export function getLocalizedMetadata(locale: Locale): Metadata {
       card: "summary_large_image",
       title: content.title,
       description: content.description,
-      images: [`${SERVER_URL}/og-image.png`],
+      images: [ogImage],
     },
     authors: [
       { name: "Jiří Klatovský – JiKl-Coding", url: SERVER_URL },

@@ -6,6 +6,9 @@
   --foreground: #010a02;
   --link: #945757;
   --cookies: #ececec;
+  --line: #cccecc;
+  --panel: #010a02;
+  --panel-text: #ededed;
 }
 
 .dark {
@@ -13,6 +16,9 @@
   --foreground: #ededed;
   --link: #c98383;
   --cookies: rgb(0, 0, 0);
+  --line: #303831;
+  --panel: #101c12;
+  --panel-text: #ededed;
 }
 
 html, body {

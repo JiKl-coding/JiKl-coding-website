@@ -1,12 +1,13 @@
+import { SITE_URL } from "@/lib/constants";
+
 export function getPersonStructuredData(locale: "cs" | "en") {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Jiří Klatovský",
-    "jobTitle":
-      locale === "cs" ? "Webový vývojář a programátor" : "Web developer and software engineer",
-    "url": "https://jikl-coding.com",
-    "image": "https://jikl-coding.com/og-image.png",
+    "jobTitle": "Full-stack developer",
+    "url": SITE_URL,
+    "image": `${SITE_URL}/og-image-${locale}.jpg`,
     "worksFor": {
       "@type": "Organization",
       "name": "JiKl-Coding",
@@ -17,8 +18,8 @@ export function getPersonStructuredData(locale: "cs" | "en") {
     ],
     "description":
       locale === "cs"
-        ? "Jsem Jiří Klatovský – vývojář moderních webových stránek a aplikací na míru v Reactu, Next.js, Tailwind CSS a Supabase."
-        : "I'm Jiří Klatovský – developer of modern websites and custom web applications using React, Next.js, Tailwind CSS and Supabase.",
+        ? "Jsem Jiří Klatovský – full-stack developer. Tvořím na míru weby, webové aplikace a programy pro Windows v Reactu, Next.js, Supabase a .NET."
+        : "I'm Jiří Klatovský – a full-stack developer building custom websites, web apps and Windows programs with React, Next.js, Supabase and .NET.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Prague",

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useParams } from 'next/navigation'
 import { translations } from '@/lib/i18n'
+import SectionHeading, { sectionClass } from '@/components/SectionHeading'
 
 export default function ContactForm() {
   const { locale } = useParams()
@@ -35,9 +36,9 @@ export default function ContactForm() {
   }
 
   return (
-    <section id="contact" className="w-full scroll-mt-[120px] px-4 max-w-2xl mx-auto mb-16">
-      <h2 className="text-3xl sm:text-4xl font-bold underline text-center uppercase mb-8">{t.nav.contact}</h2>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <section id="contact" className={sectionClass}>
+      <SectionHeading>{t.nav.contact}</SectionHeading>
+      <form onSubmit={handleSubmit} className="max-w-3xl flex flex-col gap-4">
         <input
           type="text"
           name="name"
@@ -78,7 +79,7 @@ export default function ContactForm() {
         />
         <button
           type="submit"
-          className="relative overflow-hidden self-center px-6 py-2 font-semibold border rounded cursor-pointer bg-[var(--foreground)] text-[var(--background)] border-[var(--background)] transition-all duration-300 ease-in-out
+          className="relative overflow-hidden self-start px-6 py-2 font-semibold border rounded cursor-pointer bg-[var(--foreground)] text-[var(--background)] border-[var(--background)] transition-all duration-300 ease-in-out
                      before:absolute before:inset-0 before:translate-y-[-100%] before:bg-[var(--background)]
                      hover:before:translate-y-0 before:transition-transform before:duration-300
                      hover:text-[var(--foreground)] hover:border-[var(--foreground)]"
@@ -88,8 +89,8 @@ export default function ContactForm() {
             {status === 'sending' ? t.contactForm.sending : t.contactForm.send}
           </span>
         </button>
-        {status === 'sent' && <p className="text-[var(--link)] text-center">{t.contactForm.sent}</p>}
-        {status === 'error' && <p className="text-[var(--link)] text-center">{t.contactForm.error}</p>}
+        {status === 'sent' && <p className="text-[var(--link)]">{t.contactForm.sent}</p>}
+        {status === 'error' && <p className="text-[var(--link)]">{t.contactForm.error}</p>}
       </form>
     </section>
   )

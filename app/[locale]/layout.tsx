@@ -1,6 +1,6 @@
 // app/[locale]/layout.tsx
 import { JetBrains_Mono } from "next/font/google";
-import { ThemeProvider } from "next-themes";
+import ThemeProvider from "@/components/ThemeProvider";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import Header from "@/components/partials/Header";
@@ -47,9 +47,9 @@ export default async function LocaleLayout({
 
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${jetBrainsMono.variable} antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+        <ThemeProvider>
           <Header />
           {children}
           <Footer locale={locale as "cs" | "en"} />
