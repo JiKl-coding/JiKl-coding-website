@@ -7,3 +7,9 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Secrets
+
+Secrets live in the jikl-hotkeys vault (project `jikl-coding`); `.env` holds only `jh://` references for them
+(`RESEND_API_KEY`). Run the app locally with `npm run dev:jh` (`jh run --env .env -- next dev`). Never read or print
+`.env` values; follow the `jikl-hotkeys` skill. Production/preview values are Vercel env vars (Sensitive).

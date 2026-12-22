@@ -73,7 +73,7 @@ Order = strongest project first (owner's wish 2026-12-13).
 `SITE_URL` in `lib/constants` = `https://www.jikl-coding.com` (bare domain 308 → www); the same value is in `next-sitemap.config.js`.
 
 ## Env vars (`.env`, gitignored; same set on Vercel)
-`NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_APP_DESCRIPTION`, `NEXT_PUBLIC_SERVER_URL`, `RESEND_API_KEY`, `RESEND_FROM`, `RESEND_TO`, `GA_TRACKING_ID`.
+`NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_APP_DESCRIPTION`, `NEXT_PUBLIC_SERVER_URL`, `RESEND_API_KEY`, `RESEND_FROM`, `RESEND_TO`, `GA_TRACKING_ID`. Vercel: `RESEND_API_KEY` is Sensitive in Production/Preview (Config in Development); Resend key `jikl-coding-website` = sending_access scoped to the jikl-coding.com domain (rotated 2026-12-22). Locally `RESEND_API_KEY` is a jh:// reference in `.env` (jikl-hotkeys vault, project `jikl-coding`); run `npm run dev:jh` (`jh run --env .env -- next dev`, extra args pass through). Next loads `.env` itself but does not override the value injected by `jh run`. `GA_TRACKING_ID` stays plain (public). Vercel CLI is linked (`.vercel/`; do not keep the `.env.local` OIDC token it creates). Resend CLI (`resend`) is logged in on this PC.
 
 ## Build on Windows: drive J: is exFAT
 Since Next 16 (Turbopack) `npm run build` works directly on J:. Under Next 15 (webpack) it failed with `EISDIR: illegal operation on a directory, readlink '…'` (webpack + exFAT) — if a webpack build is ever needed again, build from an NTFS copy (`robocopy <project> <scratchpad>\build /MIR /XD .git .next .claude`).
@@ -83,7 +83,7 @@ Pages are SSG → rendered HTML is in `.next/server/app/{cs,en,…}.html` (handy
 Git operations that delete+recreate `.claude/` (rebase, checkout across commits adding it) fail with *Permission denied* while a Claude Code session is running — the session holds a handle on `.claude/`, Windows leaves it delete-pending. Avoid touching `.claude/` via git during a session; if it happens, restart the session and run `git checkout -- .claude`.
 
 ## Upgraded 2026-11-15
-Next 15.3 → 16.4.5, eslint-config-next 16, resend 4 → 6, React 19.3, Tailwind 4.3, TS 5.9, eslint 9.39; removed `cookies-next`, `@eslint/eslintrc`. Lockfile resolved with `--before` (7-day cutoff). Remaining `npm audit`: 9 moderate, dev-tooling only (typescript-eslint → minimatch, no upstream fix yet; `@tailwindcss/typography` pins `postcss-selector-parser` 6.0.10) — not exploitable here, no overrides added.
+Next 15.3 → 16.4.5, eslint-config-next 16, resend 4 → 6, React 19.3, Tailwind 4.3, TS 5.9, eslint 9.39; removed `cookies-next`, `@eslint/eslintrc`. Lockfile resolved with `--before` (7-day cutoff). Dependabot alerts fixed 2026-12-22: typescript-eslint 8.76 (minimatch 11), cross-spawn 7.1.2, `overrides` pins `postcss-selector-parser` 6.1.6 under `@tailwindcss/typography` (drop it once typography ships a fix).
 
 ## Fixed 2026-11-15
 Middleware redirect loop for non-cs/en Accept-Language (now validated + exact `/cs` or `/cs/` prefix match); HTML injection / no validation in send-email; dark media query overriding light theme; stale cookbook image + i18n keys; hardcoded Footer/ContactForm/Services/cookie strings → i18n.
