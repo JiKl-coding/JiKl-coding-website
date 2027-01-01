@@ -59,9 +59,9 @@ public/jikl.webp (hero), public/projects/*.webp, public/og-image-{cs,en}.jpg
 Order = strongest project first (owner's wish 2026-12-13).
 1. Screenshot → `public/projects/<name>.webp` (shown 16:9, cropped from the top left).
 2. `lib/i18n.ts`: `projects.items.<key>.{badge, description}` in **both** cs and en.
-3. `components/HomePageContent.tsx`: entry in `projects` with `stack`, `visual` and optionally `link`, `download`, `testimonial`, `extra`.
+3. `components/HomePageContent.tsx`: entry in `projects` with `stack`, `visual` and optionally `link`, `download`, `extra`.
 - Private projects: no link, no client names or data, neutral illustration (`components/ProjectVisuals.tsx`, tokens `--panel` / `--panel-text`). The accounting card covers Dokli + obchodniKancelar.
-- Testimonials: `lib/testimonials.ts` (empty = nothing is shown). Only real quotes with the author's consent.
+- Testimonials: own section between Projects and Contact (`components/TestimonialsSection.tsx`, data in `lib/testimonials.ts`). Real Google reviews only, original Czech wording, shortened names ("Jindřich V."), EN is marked as translated. `googleReviewsUrl` empty = link hidden. No Review JSON-LD (Google ignores self-serving reviews).
 
 ## Tool downloads (jikl-hotkeys, git-tools)
 `/api/download/<tool>` redirects (302) to the newest zip in the public repo `JiKl-coding/jikl-tools`; version and size on the card come from the same `lib/downloads.ts` (cached 1 h, so the home page is ISR). The repo is shared by all tools, so never use `releases/latest`: versions are read from tags `<tool>/v*`. GitHub unavailable → redirect to the releases page. A new tool = one line in `TOOLS`.

@@ -3,12 +3,12 @@ import MeSection from '@/components/MeSection';
 import SectionHeading, { sectionClass } from '@/components/SectionHeading';
 import ProjectCard from '@/components/ProjectCard';
 import SkillsSection from '@/components/SkillsSection';
+import TestimonialsSection from '@/components/TestimonialsSection';
 import ContactForm from '@/components/ContactForm';
 import ServicesSection from './ServicesSection';
 import Image, { type StaticImageData } from 'next/image';
 import { AccountingVisual, GitToolsVisual } from '@/components/ProjectVisuals';
 import { getLatestRelease, toolDetailsUrl, type ToolName, type ToolRelease } from '@/lib/downloads';
-import { testimonials } from '@/lib/testimonials';
 import { translations } from '@/lib/i18n';
 type Translation = (typeof translations)[keyof typeof translations];
 
@@ -84,7 +84,6 @@ export default async function HomePageContent({ t, locale }: { t: Translation; l
       stack: 'Next.js, React, TypeScript, Tailwind CSS, Supabase, Prisma',
       visual: screenshot(troja, 'TJ Sokol Troja'),
       link: { href: 'https://www.trojafotbal.cz', label: visit },
-      testimonial: testimonials.troja,
     },
     {
       label: 'Valerie Fitness',
@@ -93,7 +92,6 @@ export default async function HomePageContent({ t, locale }: { t: Translation; l
       stack: 'Next.js, React, TypeScript, Tailwind CSS',
       visual: screenshot(valerie, 'Valerie Fitness'),
       link: { href: 'https://www.valeriefitness.cz', label: visit },
-      testimonial: testimonials.valerie,
     },
     {
       label: 'Jindřich Vosecký',
@@ -102,7 +100,6 @@ export default async function HomePageContent({ t, locale }: { t: Translation; l
       stack: 'HTML, CSS, JavaScript, jQuery',
       visual: screenshot(jindrich, 'Jindřich Vosecký'),
       link: { href: 'https://www.jindrichvosecky.com', label: visit },
-      testimonial: testimonials.jindrich,
     },
     {
       label: 'git-tools',
@@ -125,10 +122,12 @@ export default async function HomePageContent({ t, locale }: { t: Translation; l
         <SectionHeading>{t.nav.projects}</SectionHeading>
         <div className="flex flex-col gap-16">
           {projects.map((p) => (
-            <ProjectCard key={p.label} {...p} locale={locale} />
+            <ProjectCard key={p.label} {...p} />
           ))}
         </div>
       </section>
+
+      <TestimonialsSection t={t.testimonials} locale={locale} />
 
       <ContactForm />
     </main>

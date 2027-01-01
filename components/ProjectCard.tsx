@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import type { Testimonial } from '@/lib/testimonials'
 
 interface ProjectCardProps {
   label: string
@@ -8,10 +7,8 @@ interface ProjectCardProps {
   extra?: string
   stack: string
   visual: ReactNode
-  locale: 'cs' | 'en'
   link?: { href: string; label: string }
   download?: { href: string; label: string; meta?: string; note: string; detailsHref: string; detailsLabel: string }
-  testimonial?: Testimonial
 }
 
 const buttonClass = `relative overflow-hidden inline-block px-6 py-2 border border-[var(--background)] rounded cursor-pointer font-bold bg-[var(--foreground)] text-[var(--background)] transition-all duration-300 ease-in-out
@@ -26,10 +23,8 @@ export default function ProjectCard({
   extra,
   stack,
   visual,
-  locale,
   link,
   download,
-  testimonial,
 }: ProjectCardProps) {
   const visualBox = (
     <div className="relative w-full aspect-video overflow-hidden border border-[var(--line)] transition-transform duration-700 lg:group-hover:[transform:rotateY(12deg)]">
@@ -90,22 +85,6 @@ export default function ProjectCard({
               {download.detailsLabel}
             </a>
           </>
-        )}
-
-        {testimonial && (
-          <figure className="border-l-2 border-[var(--link)] pl-4">
-            <blockquote className="italic">{testimonial.quote[locale]}</blockquote>
-            <figcaption className="mt-2 text-sm">
-              {testimonial.url ? (
-                <a href={testimonial.url} target="_blank" rel="noopener noreferrer" className="underline">
-                  {testimonial.author}
-                </a>
-              ) : (
-                testimonial.author
-              )}
-              , {testimonial.role[locale]}
-            </figcaption>
-          </figure>
         )}
       </div>
     </article>

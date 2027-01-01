@@ -89,6 +89,12 @@ export const translations = {
         },
       },
     },
+    testimonials: {
+      title: "Reference",
+      rating: "Hodnocení 5 z 5 hvězdiček",
+      source: "Reference pocházejí z Google recenzí.",
+      link: "Zobrazit na Googlu",
+    },
     contact: "kontakt",
     contactForm: {
       name: "Jméno",
@@ -204,6 +210,12 @@ export const translations = {
           terminal: ["new branch from main", "switch to another branch", "rebase onto the latest main", "push finished work"],
         },
       },
+    },
+    testimonials: {
+      title: "Testimonials",
+      rating: "Rated 5 out of 5 stars",
+      source: "From Google reviews. Translated from Czech.",
+      link: "View on Google",
     },
     contact: "contact",
     contactForm: {
