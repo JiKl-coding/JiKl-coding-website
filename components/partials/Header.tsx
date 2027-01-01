@@ -20,6 +20,7 @@ const Header = () => {
     { id: 'services', label: t.nav.services },
     { id: 'skills', label: t.nav.skills },
     { id: 'projects', label: t.nav.projects },
+    { id: 'testimonials', label: t.nav.testimonials },
     { id: 'contact', label: t.nav.contact },
   ]
 
@@ -83,7 +84,7 @@ const Header = () => {
       <div className="hidden lg:flex items-center gap-4">
         <HeaderToggle locale={locale} />
 
-        <nav className="flex gap-4 font-semibold text-lg xl:text-2xl">
+        <nav className="flex gap-4 font-semibold text-base xl:text-lg 2xl:text-2xl">
           {navItems.map(({ id, label }) => (
             <Link
               key={id}

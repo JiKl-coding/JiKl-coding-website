@@ -19,6 +19,7 @@ export const translations = {
       services: "služby",
       skills: "dovednosti",
       projects: "projekty",
+      testimonials: "reference",
       contact: "kontakt"
     },
     services: {
@@ -141,6 +142,7 @@ export const translations = {
       services: "services",
       skills: "skills",
       projects: "projects",
+      testimonials: "reviews",
       contact: "contact"
     },
     services: {
